@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { EditCardDetails } from './edit-card-details';
+import { Login } from './login';
 
-describe('EditCardDetails', () => {
-  let component: EditCardDetails;
-  let fixture: ComponentFixture<EditCardDetails>;
+describe('Login', () => {
+  let component: Login;
+  let fixture: ComponentFixture<Login>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [EditCardDetails]
+      imports: [Login]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(EditCardDetails);
+    fixture = TestBed.createComponent(Login);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -11,12 +11,7 @@ import { ContactService } from '../../../shared/services/contact/contact.service
 })
 export class ContactList{
   contact_service = inject(ContactService);
-  contactList: Contact[] = this.contact_service.contactList;
   selectedIndex!: number;
-
-  constructor() {
-    this.contact_service;
-  }
 
   showContact(index: number) {
     this.selectedIndex = index;

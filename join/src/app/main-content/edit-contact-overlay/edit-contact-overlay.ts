@@ -18,6 +18,7 @@ export class EditContactOverlay {
     mail: '',
     phone: '',
     color: '',
+    uid: '',
   };
 
   @ViewChild('firstName') firstName!: NgModel;
@@ -25,7 +26,6 @@ export class EditContactOverlay {
   @ViewChild('mail') mail!: NgModel;
   @ViewChild('phone') phone!: NgModel;
 
-  // eigentliche Idee wäre die currentIndex variable wieder leer zu machen. Da aber eine number erwartet wird...
   saveContact() {
     if (this.checkCorrectInput()) {
       this.checkInputs();
@@ -36,6 +36,7 @@ export class EditContactOverlay {
         mail: '',
         phone: '',
         color: '',
+        uid: '',
       };
       this.contact_service.editing = false;
     }
@@ -48,6 +49,7 @@ export class EditContactOverlay {
       mail: '',
       phone: '',
       color: '',
+      uid: '',
     };
     this.contact_service.editing = false;
     this.resetForm();

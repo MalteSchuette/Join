@@ -1,38 +1,38 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import {
   collection,
   Firestore,
   onSnapshot,
-  Timestamp,
   addDoc,
   updateDoc,
   doc,
   deleteDoc,
 } from '@angular/fire/firestore';
 import { ColumnCategory, Task } from '../../../interfaces/task.interface';
-import { ContactService } from '../contact/contact.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class BoardService {
   firestore: Firestore = inject(Firestore);
-  contact_service: ContactService = inject(ContactService);
   initials: string[] = [];
   unsubscribe;
-  taskList: Task[] = [];
+  taskList = signal<Task[]>([]);
   taskColumnType: ColumnCategory = 'To do'
-  isAddTaskOpen:boolean = false;
+  isAddTaskOpen: boolean = false;
 
-  // Overlay
   isClosing: boolean = true;
 
   constructor() {
     this.unsubscribe = onSnapshot(collection(this.firestore, 'tasks'), (tasksSnapshot) => {
-      this.taskList = [];
+      
+      const tasks:Task[] = [];
       tasksSnapshot.forEach((task) => {
-        this.taskList.push(this.setTaskObject(task.id, task.data() as Task));
+        tasks.push(this.setTaskObject(task.id, task.data() as Task));
       });
+      this.taskList.set(tasks);
+    }, (error) => {
+      console.log(error);
     });
   }
 
@@ -41,8 +41,6 @@ export class BoardService {
       this.unsubscribe();
     }
   }
-
-  // sortTasks
 
   setTaskObject(idParam: string, obj: Task): Task {
     return {
@@ -66,8 +64,6 @@ export class BoardService {
     task.columnCategory = this.taskColumnType;
     this.isAddTaskOpen = false;
     await addDoc(collection(this.firestore, 'tasks'), task);
-    console.log(' Task ist hochgeladen');
-    console.log(task);
   }
 
   getInitials(names: string[]) {
@@ -84,7 +80,21 @@ export class BoardService {
   }
 
   async editTaskToDatabase($index: number, task: Task) {
-    await updateDoc(doc(this.firestore, 'tasks', this.taskList[$index].id!), {
+    await updateDoc(doc(this.firestore, 'tasks', this.taskList()[$index].id!), {
+      id: task.id,
+      title: task.title,
+      description: task.description,
+      dueDate: task.dueDate,
+      priority: task.priority,
+      assignedTo: task.assignedTo,
+      taskCategory: task.taskCategory,
+      subTask: task.subTask,
+      columnCategory: task.columnCategory,
+    });
+  }
+
+  async editedTaskToDB(task: Task) {
+    await updateDoc(doc(this.firestore, 'tasks', task.id!), {
       id: task.id,
       title: task.title,
       description: task.description,
@@ -98,7 +108,6 @@ export class BoardService {
   }
 
   async deleteTask(task: Task) {
-    const index = this.taskList.findIndex((t) => t.id === task.id);
-    await deleteDoc(doc(this.firestore, 'tasks', this.taskList[index].id!));
+    await deleteDoc(doc(this.firestore, 'tasks', task.id!));
   }
 }

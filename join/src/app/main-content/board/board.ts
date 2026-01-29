@@ -8,12 +8,11 @@ import {
   moveItemInArray,
   transferArrayItem,
 } from '@angular/cdk/drag-drop';
-import { Timestamp } from '@angular/fire/firestore';
 import { BoardService } from '../../shared/services/board/board.service';
 import { CardDetails } from './board-card/card-details/card-details';
-import { ContactService } from '../../shared/services/contact/contact.service';
 import { AddTask } from "../add-task/add-task";
 import { Router } from '@angular/router';
+import { ContactService } from '../../shared/services/contact/contact.service';
 
 @Component({
   selector: 'app-board',
@@ -30,31 +29,18 @@ export class Board {
   private router = inject(Router);
   @ViewChild('taskRef') task!: AddTask;
 
-  constructor() {
-    this.init();
-  }
-
   columnsTitel: ColumnCategory[] = ['To do', 'In progress', 'Await feedback', 'Done'];
   filteredTasks: Task[] = [];
   isVisible: boolean = false;
   isDragging: boolean = false;
 
-  async init() {
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    this.renderTasks();
-  }
-
-  renderTasks() {
-    console.log(this.board_service.taskList[0].id);
-  }
-
   searchTask(keyWord: string) {
     if (keyWord.trim() === '') {
-      this.filteredTasks = this.board_service.taskList;
+      this.filteredTasks = this.board_service.taskList();
     }
     else {
       keyWord = keyWord.toLowerCase();
-      this.filteredTasks = this.board_service.taskList.filter(task =>
+      this.filteredTasks = this.board_service.taskList().filter(task =>
         task.title.toLowerCase().includes(keyWord) ||
         task.description.toLowerCase().includes(keyWord)
       );
@@ -136,7 +122,7 @@ export class Board {
   }
 
   changeColumnType(id: string, task: Task) {
-    const index = this.board_service.taskList.findIndex((t) => t.id === task.id);
+    const index = this.board_service.taskList().findIndex((t) => t.id === task.id);
     task.columnCategory = id as ColumnCategory;
     this.board_service.editTaskToDatabase(index, task);
   }
@@ -146,7 +132,7 @@ export class Board {
       return this.filteredTasks.filter(task => task.columnCategory === title);
     }
     else {
-      return this.board_service.taskList.filter(t => t.columnCategory === title);
+      return this.board_service.taskList().filter(t => t.columnCategory === title);
     }
   }
 
