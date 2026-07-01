@@ -1,59 +1,78 @@
-# Join
+# Join – Task Management App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.5.
+A collaborative task management application built with Angular and Firebase. Organize work on a Kanban board, manage contacts, and track progress in real time.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Kanban Board** – Drag tasks through columns: To Do, In Progress, Await Feedback, Done
+- **Task Management** – Create tasks with description, due date, priority, subtasks, and assignees
+- **Contact Management** – Add and edit contacts with email and phone number
+- **Summary Dashboard** – Quick overview of current task status
+- **Authentication** – Secure login with Firebase Auth and route guards
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Angular 20 |
+| UI | Angular Material + SCSS |
+| Backend | Firebase (Firestore + Auth) |
+| Reactive | RxJS |
+| Language | TypeScript 5.9 |
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js ≥ 18
+- Angular CLI: `npm install -g @angular/cli`
+
+### Installation
+
+```bash
+npm install
+```
+
+### Development Server
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open [http://localhost:4200](http://localhost:4200) in your browser. The app reloads automatically on file changes.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### Build
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Production build output is written to `dist/`.
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### Tests
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+Runs unit tests via [Karma](https://karma-runner.github.io).
 
-For end-to-end (e2e) testing, run:
+## Project Structure
 
-```bash
-ng e2e
+```
+src/
+├── app/
+│   ├── auth/           # Login & auth guard
+│   ├── board/          # Kanban board
+│   ├── contacts/       # Contact management
+│   ├── add-task/       # Task creation
+│   ├── summary/        # Dashboard overview
+│   └── shared/         # Shared components & services
+├── styles/             # Global SCSS styles
+public/
+└── assets/             # Icons & fonts
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Firebase Setup
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+This app requires a Firebase project with Firestore and Authentication enabled. To run it yourself, create a project in the [Firebase Console](https://console.firebase.google.com) and replace the Firebase config in `src/app/app.config.ts` with your own credentials.
